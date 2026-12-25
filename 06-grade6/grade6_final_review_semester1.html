@@ -427,8 +427,10 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "grade6_review_v3_3_final";
+      const STORAGE_KEY = "grade6_review_v3_4_audio";
       const IMG_BASE = "img-06/grade6/";
+      const AUDIO_BASE = "audio/";
+      let activeAudio = null;
 
       function shuffleNonMatching(items, refOrder) {
         const arr = [...items];
@@ -460,12 +462,37 @@
         return s;
       }
 
+      function stopAllAudio() {
+        if (activeAudio) {
+          activeAudio.pause();
+          activeAudio.currentTime = 0;
+          activeAudio = null;
+        }
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+      }
+
       function speakArabic(text) {
         if (!("speechSynthesis" in window)) return;
         window.speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(text);
         u.lang = "ar-SA";
         window.speechSynthesis.speak(u);
+      }
+
+      function playQuestionAudio(qId, fallbackText) {
+        stopAllAudio();
+        if (!qId) {
+          speakArabic(fallbackText);
+          return;
+        }
+        const audio = new Audio(`${AUDIO_BASE}${qId}.mp3`);
+        activeAudio = audio;
+        audio.play().catch(() => {
+          if (activeAudio === audio) activeAudio = null;
+          speakArabic(fallbackText);
+        });
       }
 
       const RAW_QUESTIONS = [
@@ -1055,7 +1082,7 @@
         ];
         nav.innerHTML = allTabs.map((t) => `<button class="unit-btn ${t.active ? "active" : ""}" data-target="${t.target}">${t.label}</button>`).join("");
         nav.querySelectorAll(".unit-btn").forEach((b) =>
-          b.addEventListener("click", () => { state.pageIndex = Number(b.dataset.target); selectedChip = null; saveState(); render(); })
+          b.addEventListener("click", () => { stopAllAudio(); state.pageIndex = Number(b.dataset.target); selectedChip = null; saveState(); render(); })
         );
         const pct = Math.round((state.pageIndex / (PAGES.length - 1)) * 100);
         document.getElementById("stepLabel").textContent = page.title;
@@ -1069,7 +1096,7 @@
         let html = `
           <div class="card-header">
             <span class="badge">${q.unitTitle}</span>
-            <button class="btn btn-soft speak-btn" data-audio="${q.audioGuide}">🔊 استمع لشرح المطلوب</button>
+            <button class="btn btn-soft speak-btn" data-qid="${q.id}" data-audio="${q.audioGuide}">🔊 استمع لشرح المطلوب</button>
           </div>
           <div class="ltr-block">
             <h3 class="prompt-title">${q.prompt}</h3>
@@ -1263,24 +1290,24 @@
 
       function bindEvents() {
         const stage = document.getElementById("stage");
-        document.getElementById("startReviewBtn").onclick = () => { state.pageIndex = 1; saveState(); render(); };
-        document.getElementById("goUnit1Btn").onclick = () => { state.pageIndex = 1; saveState(); render(); };
-        document.getElementById("printPdfBtn").onclick = () => window.print();
+        document.getElementById("startReviewBtn").onclick = () => { stopAllAudio(); state.pageIndex = 1; saveState(); render(); };
+        document.getElementById("goUnit1Btn").onclick = () => { stopAllAudio(); state.pageIndex = 1; saveState(); render(); };
+        document.getElementById("printPdfBtn").onclick = () => { stopAllAudio(); window.print(); };
 
-        stage.querySelectorAll(".speak-btn").forEach((b) => (b.onclick = () => speakArabic(b.dataset.audio)));
+        stage.querySelectorAll(".speak-btn").forEach((b) => (b.onclick = () => playQuestionAudio(b.dataset.qid, b.dataset.audio)));
         const p2 = document.getElementById("printPdfBtn2");
-        if (p2) p2.onclick = () => window.print();
+        if (p2) p2.onclick = () => { stopAllAudio(); window.print(); };
 
         const prevBtn = document.getElementById("prevBtn");
-        if (prevBtn) prevBtn.onclick = () => { state.pageIndex = Math.max(0, state.pageIndex - 1); saveState(); render(); };
+        if (prevBtn) prevBtn.onclick = () => { stopAllAudio(); state.pageIndex = Math.max(0, state.pageIndex - 1); saveState(); render(); };
         const nextBtn = document.getElementById("nextBtn");
-        if (nextBtn) nextBtn.onclick = () => { state.pageIndex = Math.min(PAGES.length - 1, state.pageIndex + 1); saveState(); render(); };
+        if (nextBtn) nextBtn.onclick = () => { stopAllAudio(); state.pageIndex = Math.min(PAGES.length - 1, state.pageIndex + 1); saveState(); render(); };
         const checkBtn = document.getElementById("checkBtn");
         if (checkBtn) checkBtn.onclick = () => { state.checkedPages[state.pageIndex] = true; saveState(); render(); };
         const restartBtn = document.getElementById("restartBtn");
-        if (restartBtn) restartBtn.onclick = () => { state.pageIndex = 1; saveState(); render(); };
+        if (restartBtn) restartBtn.onclick = () => { stopAllAudio(); state.pageIndex = 1; saveState(); render(); };
         const resetBtn = document.getElementById("resetAnswersBtn");
-        if (resetBtn) resetBtn.onclick = () => { state.answers = {}; state.checkedPages = {}; state.revealed = {}; state.meanings = {}; state.pageIndex = 1; saveState(); render(); };
+        if (resetBtn) resetBtn.onclick = () => { stopAllAudio(); state.answers = {}; state.checkedPages = {}; state.revealed = {}; state.meanings = {}; state.pageIndex = 1; saveState(); render(); };
 
         stage.querySelectorAll(".chip[draggable='true']").forEach((chip) => {
           chip.ondragstart = (e) => e.dataTransfer.setData("text/plain", JSON.stringify({ qId: chip.dataset.qid, word: chip.dataset.word }));
