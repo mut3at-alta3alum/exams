@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مراجعة المنهج الشاملة (Units 1 – 4) — الصف السادس الابتدائي</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-soft: #eff6ff;
+      --brand-bg: #dbeafe;
+      --brand-ink: #1e3a8a;
+      --ok-bg: #dcfce7;
+      --ok-ink: #166534;
+      --err-bg: #fee2e2;
+      --err-ink: #991b1b;
+      --warn-bg: #fef9c3;
+      --warn-ink: #854d0e;
+      --border: #cbd5e1;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    .app-shell {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 14px 48px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 14px rgba(15, 23, 42, 0.05);
+    }
+
+    .cover-hero { text-align: center; }
+
+    .cover-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .brand-rect {
+      display: inline-block;
+      background: var(--brand-bg);
+      color: var(--brand-ink);
+      border: 1.5px solid #93c5fd;
+      padding: 7px 20px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .cover-pill {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 6px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .cover-title { margin: 0 0 8px; font-size: 1.65rem; font-weight: 900; }
+    .cover-sub { margin: 0 auto 16px; max-width: 720px; color: var(--muted); }
+    .cover-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+
+    .unit-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+
+    .unit-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .unit-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .progress-row { display: flex; align-items: center; gap: 12px; font-size: 0.92rem; color: var(--muted); }
+    .progress-track { flex: 1; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #2563eb, #0ea5e9); transition: width 0.25s ease; }
+
+    .teacher-note {
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      border-right: 4px solid #dc2626;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 14px 0 18px;
+      color: #0000FF;
+      font-weight: 800;
+      font-size: 0.98rem;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary { background: var(--primary-dark); color: #fff; border-color: var(--primary-dark); }
+    .btn-soft { background: var(--primary-soft); color: var(--primary); border-color: #93c5fd; }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .ltr-block { direction: ltr; text-align: left; }
+    .prompt-title { font-size: 1.12rem; font-weight: 800; margin: 0 0 10px; }
+
+    .hint-note {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      border: 1px solid #fde047;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.93rem;
+      margin-bottom: 12px;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px;
+      border: 1.5px dashed #93c5fd;
+      background: #f8fafc;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      background: #fff;
+      border: 1.5px solid #3b82f6;
+      color: var(--primary-dark);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: grab;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .chip.selected { background: var(--primary); color: #fff; }
+    .chip.used { opacity: 0.45; }
+
+    .picture-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+
+    .pic-tile {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pic-frame {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 8px;
+    }
+
+    .pic-frame img { max-height: 64px; max-width: 100%; object-fit: contain; }
+    .pic-emoji { font-size: 2.3rem; }
+
+    .drop-zone {
+      min-height: 44px;
+      border: 1.5px dashed #64748b;
+      border-radius: 10px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .drop-zone.drag-over { border-color: var(--primary); background: var(--primary-soft); }
+
+    .clear-chip {
+      border: none;
+      background: #fee2e2;
+      color: #991b1b;
+      border-radius: 999px;
+      width: 24px;
+      height: 24px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .item-box {
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .item-stem { font-weight: 700; margin-bottom: 8px; }
+
+    .ml-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .letter-slots { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .hint-btn {
+      border: 1px solid #f59e0b;
+      background: #fef9c3;
+      color: #854d0e;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .meaning-box {
+      margin-top: 8px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      color: #1e3a8a;
+      font-weight: 700;
+      font-size: 0.92rem;
+      direction: rtl;
+      text-align: right;
+    }
+
+    .slot-input {
+      width: 44px;
+      height: 44px;
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      border: 1.5px solid #94a3b8;
+      border-radius: 9px;
+      background: #fff;
+    }
+
+    .text-input, .select-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 10px;
+      font-size: 1rem;
+      background: #fff;
+    }
+
+    .tf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .tf-btn {
+      padding: 9px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tf-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .passage-box {
+      background: var(--primary-soft);
+      border-right: 4px solid var(--primary);
+      padding: 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .feedback { margin-top: 8px; padding: 7px 11px; border-radius: 9px; font-weight: 700; font-size: 0.92rem; }
+    .feedback.ok { background: var(--ok-bg); color: var(--ok-ink); }
+    .feedback.err { background: var(--err-bg); color: var(--err-ink); }
+    .feedback.warn { background: var(--warn-bg); color: var(--warn-ink); }
+
+    .model-box {
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .score-ring {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 9px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 14px auto;
+      font-weight: 900;
+    }
+    .score-num { font-size: 1.8rem; color: var(--primary); }
+
+    .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 16px 0; }
+    .stat-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; background: #f8fafc; }
+
+    @media print {
+      .topbar, .actions-bar, .btn, .clear-chip, .hint-btn { display: none !important; }
+      .card { box-shadow: none; border: 1px solid #94a3b8; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <section class="card cover-hero" id="coverCard">
+      <div class="cover-stack">
+        <div class="brand-rect">متعة التعلم - معنا يحلو التعلم</div>
+        <div class="cover-pill">الصف السادس الابتدائي - الفصل الدراسي الأول</div>
+      </div>
+      <h1 class="cover-title">مراجعة المنهج الشاملة (Units 1 – 4)</h1>
+      <p class="cover-sub">
+        مقسمة إلى بطاقات متدرجة لتسهيل المذاكرة على الجوال. اضغط على «استمع لشرح المطلوب» عند الحاجة، أو اطبع النموذج كاملاً كملف PDF.
+      </p>
+      <div class="cover-actions">
+        <button class="btn btn-primary" id="startReviewBtn">ابدأ المراجعة ▶</button>
+        <button class="btn btn-soft" id="printPdfBtn">🖨️ طباعة النموذج (PDF)</button>
+      </div>
+    </section>
+
+    <div class="card topbar">
+      <div class="unit-nav" id="unitNav"></div>
+      <div class="progress-row">
+        <span id="stepLabel">شاشة البداية</span>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <span id="pctLabel">0%</span>
+      </div>
+    </div>
+
+    <section class="card" id="welcomeCard">
+      <h2 style="margin:0 0 8px;text-align:center;">أهلاً بك في مراجعة اللغة الإنجليزية</h2>
+      <p style="margin:0 auto;max-width:740px;text-align:center;color:var(--muted);">
+        تحتوي هذه المراجعة على 4 وحدات (مفردات، صور، قواعد، قراءة، ومطابقة). الأسئلة الموضوعية تُصحّح تلقائياً، والأسئلة المفتوحة والترتيب يظهر لها نموذج إجابة للمقارنة الذاتية.
+      </p>
+      <div class="teacher-note" dir="rtl">
+        الانتفاع بهذا الملف مقتصر حصراً على الطالب المسجل لديّ ولا أجيز نشره أو مشاركته مع الغير<br />
+        مركز متعة التعلم - 0504946563
+      </div>
+      <div style="text-align:center;">
+        <button class="btn btn-primary" id="goUnit1Btn">الانتقال إلى الوحدة الأولى (Unit 1) ←</button>
+      </div>
+    </section>
+
+    <main id="stage"></main>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "grade6_review_v3_3_final";
+      const IMG_BASE = "img-06/grade6/";
+
+      function shuffleNonMatching(items, refOrder) {
+        const arr = [...items];
+        for (let attempt = 0; attempt < 15; attempt++) {
+          for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+          }
+          if (!refOrder || arr.some((v, idx) => v !== refOrder[idx])) return arr;
+        }
+        return arr;
+      }
+
+      function normalizeApostrophes(str) {
+        return String(str || "").replace(/[\u2018\u2019\u02BC`´]/g, "'");
+      }
+
+      function cleanSingleLetter(str) {
+        return normalizeApostrophes(str).replace(/\s+/g, "").slice(0, 1);
+      }
+
+      function cleanWordInput(str) {
+        return normalizeApostrophes(str).replace(/\s+/g, " ").trim();
+      }
+
+      function normalizeForGrading(str, { ignoreTrailingPeriod = true } = {}) {
+        let s = normalizeApostrophes(str).toLowerCase().replace(/\s+/g, " ").trim();
+        if (ignoreTrailingPeriod) s = s.replace(/[.!?]+$/g, "").trim();
+        return s;
+      }
+
+      function speakArabic(text) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "ar-SA";
+        window.speechSynthesis.speak(u);
+      }
+
+      const RAW_QUESTIONS = [
+        // Unit 1
+        {
+          id: "u1_pic1", unit: 1, unitTitle: "Unit 1 • المفردات والصور", type: "picture_dnd",
+          prompt: "1. Write each word under the suitable picture:",
+          audioGuide: "اسحب الكلمة من البنك وأفلتها تحت الصورة، أو اضغط على الكلمة ثم اضغط تحت الصورة.",
+          items: [
+            { id: "u1p1", img: "alligator.png", emoji: "🐊", answer: "alligator" },
+            { id: "u1p2", img: "tiger.png", emoji: "🐯", answer: "tiger" },
+            { id: "u1p3", img: "tortoise.png", emoji: "🐢", answer: "tortoise" },
+            { id: "u1p4", img: "dinosaur.png", emoji: "🦖", answer: "dinosaur" },
+            { id: "u1p5", img: "beetle.png", emoji: "🪲", answer: "beetle" },
+            { id: "u1p6", img: "butterfly.png", emoji: "🦋", answer: "butterfly" }
+          ]
+        },
+        {
+          id: "u1_ml", unit: 1, unitTitle: "Unit 1 • الحروف الناقصة", type: "missing_letters",
+          prompt: "2. Fill in the missing letters:",
+          audioGuide: "المطلوب حرف واحد فقط في كل خانة ناقصة. اضغط على زر التلميح في أقصى اليمين لمعرفة معنى الكلمة.",
+          items: [
+            { id: "u1ml1", display: "w__ng", meaning: "جناح", prefix: "w", slots: [{ answer: "i" }], suffix: "ng" },
+            { id: "u1ml2", display: "hea__y", meaning: "ثقيل", prefix: "hea", slots: [{ answer: "v" }], suffix: "y" },
+            { id: "u1ml3", display: "Don't tou__h", meaning: "لا تلمس", prefix: "Don't tou", slots: [{ answer: "c" }], suffix: "h" },
+            { id: "u1ml4", display: "e__tinct", meaning: "منقرض", prefix: "e", slots: [{ answer: "x" }], suffix: "tinct" },
+            { id: "u1ml5", display: "look li__e", meaning: "يشبه / يبدو مثل", prefix: "look li", slots: [{ answer: "k" }], suffix: "e" },
+            { id: "u1ml6", display: "creat__re", meaning: "مخلوق / كائن حي", prefix: "creat", slots: [{ answer: "u" }], suffix: "re" }
+          ]
+        },
+        {
+          id: "u1_fb", unit: 1, unitTitle: "Unit 1 • إكمال الجمل", type: "fill_bank",
+          prompt: "3. Read and complete the sentences:",
+          audioGuide: "اختر الكلمة المناسبة من البنك العشوائي واكتبها في الفراغ.",
+          bank: ["wild", "wings", "butterfly", "tortoise", "creatures", "beetle"],
+          items: [
+            { id: "u1fb1", stem: "1- ________ animals live outside and find their own food and shelter.", answer: "wild" },
+            { id: "u1fb2", stem: "2- Most animals with ________ can fly.", answer: "wings" },
+            { id: "u1fb3", stem: "3- A ________ can have colorful patterns on its wings.", answer: "butterfly" },
+            { id: "u1fb4", stem: "4- A ________ is a reptile that can hide its head and legs in its shell.", answer: "tortoise" },
+            { id: "u1fb5", stem: "5- Insects, animals, birds, and fish are all different kinds of ________.", answer: "creatures" },
+            { id: "u1fb6", stem: "6- The ________ is a heavy insect with hard wings.", answer: "beetle" }
+          ]
+        },
+        {
+          id: "u1_pv", unit: 1, unitTitle: "Unit 1 • المبني للمجهول", type: "order_auto",
+          prompt: "4. Change the sentences from active to passive:",
+          audioGuide: "حوّل الجملة إلى المبني للمجهول مع مراعاة الفواصل والمسافات.",
+          items: [
+            { id: "u1pv1", stem: "1- The cat drinks the milk.", answers: ["The milk is drunk by the cat.", "The milk is drunk."] },
+            { id: "u1pv2", stem: "2- The boy kicks the ball.", answers: ["The ball is kicked by the boy.", "The ball is kicked."] },
+            { id: "u1pv3", stem: "3- She bakes cookies.", answers: ["Cookies are baked by her.", "Cookies are baked."] },
+            { id: "u1pv4", stem: "4- The teacher reads a story.", answers: ["A story is read by the teacher.", "A story is read."] },
+            { id: "u1pv5", stem: "5- They clean the room every day.", answers: ["The room is cleaned every day by them.", "The room is cleaned every day."] }
+          ]
+        },
+        {
+          id: "u1_ord", unit: 1, unitTitle: "Unit 1 • ترتيب الجمل", type: "order_auto",
+          prompt: "5. Order the words to make sentences:",
+          audioGuide: "رتّب الكلمات لتكوين جملة صحيحة.",
+          items: [
+            { id: "u1o1", stem: "1- seen / cold / Butterflies / weather / . / aren’t / in", answers: ["Butterflies aren't seen in cold weather."] },
+            { id: "u1o2", stem: "2- animals / found / wild / outside / ? / Are", answers: ["Are wild animals found outside?"] },
+            { id: "u1o3", stem: "3- are / people / . / hunted / animals / by / Some", answers: ["Some animals are hunted by people."] },
+            { id: "u1o4", stem: "4- aren’t / creatures / . / eaten / animals / small / by / Big", answers: ["Big animals aren't eaten by small creatures."] }
+          ]
+        },
+        {
+          id: "u1_tf", unit: 1, unitTitle: "Unit 1 • القراءة (T / F)", type: "tf_reading",
+          prompt: "6. Read then answer with ( T ) or ( F ):",
+          audioGuide: "اقرأ النص ثم اختر T للصحيح أو F للخطأ.",
+          passage: "Oli and his younger sister, Amber, go for a playful walk in the park while Amber practices identifying animals for school. Oli teases her by jokingly misidentifying creatures—calling a tortoise a dinosaur and a butterfly, pretending to eat a beetle, and claiming a cat is a tiger. Amber catches all his funny mistakes, and they run home laughing to tell their mom about their imaginative park adventure.",
+          items: [
+            { id: "u1tf1", stem: "1- Amber is learning about creatures in school.", answer: "T" },
+            { id: "u1tf2", stem: "2- Oli really eats a beetle that he finds on a leaf.", answer: "F" },
+            { id: "u1tf3", stem: "3- Amber identifies the animal in the water as a tortoise.", answer: "T" },
+            { id: "u1tf4", stem: "4- The tiger chases Oli and Amber all the way home.", answer: "F" },
+            { id: "u1tf5", stem: "5- Mom winks at Oli because he was playing a fun game.", answer: "F" }
+          ]
+        },
+        {
+          id: "u1_fb2", unit: 1, unitTitle: "Unit 1 • إكمال الكلمات", type: "fill_bank",
+          prompt: "7. Fill in with the suitable words:",
+          audioGuide: "اختر الكلمة المناسبة من البنك العشوائي.",
+          bank: ["look after", "fur", "journeys", "eagle"],
+          items: [
+            { id: "u1f2_1", stem: "1- Look in the sky, it's an ________.", answer: "eagle" },
+            { id: "u1f2_2", stem: "2- Camels have long ________ in the desert.", answer: "journeys" },
+            { id: "u1f2_3", stem: "3- Rabbits have soft ________.", answer: "fur" },
+            { id: "u1f2_4", stem: "4- The conservation center ________ endangered animals.", answer: "look after" }
+          ]
+        },
+        {
+          id: "u1_pic2", unit: 1, unitTitle: "Unit 1 • الصور والسحب والإفلات", type: "picture_dnd",
+          prompt: "8. Put each word under the suitable picture:",
+          audioGuide: "اسحب الكلمة أو اضغط عليها ثم اضغط تحت الصورة.",
+          items: [
+            { id: "u1p2_1", img: "pond.png", emoji: "🏞️", answer: "pond" },
+            { id: "u1p2_2", img: "swan.png", emoji: "🦢", answer: "swan" },
+            { id: "u1p2_3", img: "octopus.png", emoji: "🐙", answer: "octopus" },
+            { id: "u1p2_4", img: "camel.png", emoji: "🐪", answer: "camel" },
+            { id: "u1p2_5", img: "nest.png", emoji: "🪺", answer: "nest" }
+          ]
+        },
+        {
+          id: "u1_ord2", unit: 1, unitTitle: "Unit 1 • ترتيب الجمل (where)", type: "order_auto",
+          prompt: "9. Order the words to make sentences:",
+          audioGuide: "رتّب الكلمات لتكوين جملة صحيحة.",
+          items: [
+            { id: "u1o2_1", stem: "1- the forest / the bears live. / This is / where", answers: ["This is the forest where the bears live."] },
+            { id: "u1o2_2", stem: "2- a tree / the bird / I saw / where / built a nest.", answers: ["I saw a tree where the bird built a nest."] },
+            { id: "u1o2_3", stem: "3- a farm / cows give milk. / We visited / where", answers: ["We visited a farm where cows give milk."] }
+          ]
+        },
+
+        // Unit 2
+        {
+          id: "u2_pic1", unit: 2, unitTitle: "Unit 2 • المفردات والصور", type: "picture_dnd",
+          prompt: "1. Write each word under the suitable picture:",
+          audioGuide: "اسحب الكلمة أو اضغط عليها ثم اضغط تحت الصورة.",
+          items: [
+            { id: "u2p1", img: "toe.png", emoji: "🦶", answer: "toe" },
+            { id: "u2p2", img: "finger.png", emoji: "☝️", answer: "finger" },
+            { id: "u2p3", img: "knee.png", emoji: "🦵", answer: "knee" },
+            { id: "u2p4", img: "medicine.png", emoji: "💊", answer: "medicine" },
+            { id: "u2p5", img: "soap.png", emoji: "🧼", answer: "soap" },
+            { id: "u2p6", img: "knife.png", emoji: "🔪", answer: "knife" }
+          ]
+        },
+        {
+          id: "u2_ml", unit: 2, unitTitle: "Unit 2 • الحروف الناقصة", type: "missing_letters",
+          prompt: "2. Fill in the missing letters:",
+          audioGuide: "المطلوب حرف واحد فقط في كل خانة.",
+          items: [
+            { id: "u2ml1", display: "fell o__er", meaning: "تعثر / سقط أرضاً", prefix: "fell o", slots: [{ answer: "v" }], suffix: "er" },
+            { id: "u2ml2", display: "sor__ ", meaning: "مؤلم / ملتهب", prefix: "sor", slots: [{ answer: "e" }], suffix: "" },
+            { id: "u2ml3", display: "bro__en", meaning: "مكسور", prefix: "bro", slots: [{ answer: "k" }], suffix: "en" },
+            { id: "u2ml4", display: "b__rned", meaning: "احترق", prefix: "b", slots: [{ answer: "u" }], suffix: "rned" },
+            { id: "u2ml5", display: "banda__e", meaning: "ضمادة / لاصق جروح", prefix: "banda", slots: [{ answer: "g" }], suffix: "e" }
+          ]
+        },
+        {
+          id: "u2_fb1", unit: 2, unitTitle: "Unit 2 • إكمال الجمل", type: "fill_bank",
+          prompt: "3. Read and complete the sentences:",
+          audioGuide: "اكتب الكلمة المناسبة في الفراغ.",
+          bank: ["bandage", "burned", "broken", "sore", "fell over"],
+          items: [
+            { id: "u2fb1", stem: "1- I cut my finger. I need a ________.", answer: "bandage" },
+            { id: "u2fb2", stem: "2- I ________ my hand on the stove.", answer: "burned" },
+            { id: "u2fb3", stem: "3- My arm really hurt, I think it's ________.", answer: "broken" },
+            { id: "u2fb4", stem: "4- I cut my hand. It is really ________.", answer: "sore" },
+            { id: "u2fb5", stem: "5- I ________ and hurt my leg.", answer: "fell over" }
+          ]
+        },
+        {
+          id: "u2_zero", unit: 2, unitTitle: "Unit 2 • Zero Conditional", type: "order_auto",
+          prompt: "4. Order the words to make zero conditional sentences:",
+          audioGuide: "رتّب الكلمات لتكوين جملة شرطية صفرية.",
+          items: [
+            { id: "u2z1", stem: "1- heat ice, / If you / it melts.", answers: ["If you heat ice, it melts."] },
+            { id: "u2z2", stem: "2- rains, / gets wet. / If it / the grass", answers: ["If it rains, the grass gets wet."] },
+            { id: "u2z3", stem: "3- get scared, / If dogs / they bark.", answers: ["If dogs get scared, they bark."] }
+          ]
+        },
+        {
+          id: "u2_first", unit: 2, unitTitle: "Unit 2 • First Conditional", type: "order_auto",
+          prompt: "5. Order the words to make first conditional sentences:",
+          audioGuide: "رتّب الكلمات لتكوين جملة شرطية أولى.",
+          items: [
+            { id: "u2f1", stem: "1- study, / the test. / If I / I will pass", answers: ["If I study, I will pass the test."] },
+            { id: "u2f2", stem: "2- sunny, / to the park. / If it is / we will go", answers: ["If it is sunny, we will go to the park."] },
+            { id: "u2f3", stem: "3- is hungry, / meow. / If the cat / it will", answers: ["If the cat is hungry, it will meow."] }
+          ]
+        },
+        {
+          id: "u2_tf", unit: 2, unitTitle: "Unit 2 • القراءة (T / F)", type: "tf_reading",
+          prompt: "6. Read then answer with ( T ) or ( F ):",
+          audioGuide: "اقرأ النص ثم اختر T أو F.",
+          passage: "Fahad and Omar made healthy pancakes with fruit, nuts, and spices to get energy for their upcoming football match. Once they finished cooking, their parents came to the kitchen hungry, but the boys realized they were running late and had to leave immediately for their match without eating them.",
+          items: [
+            { id: "u2tf1", stem: "1- Fahad and Omar made pancakes for energy.", answer: "T" },
+            { id: "u2tf2", stem: "2- The brothers put fruit and nuts in the mix.", answer: "T" },
+            { id: "u2tf3", stem: "3- Fahad cooked the pancakes alone.", answer: "F" },
+            { id: "u2tf4", stem: "4- Mom and Dad ate all the pancakes.", answer: "F" },
+            { id: "u2tf5", stem: "5- The boys were late for their football match.", answer: "T" }
+          ]
+        },
+        {
+          id: "u2_fb2", unit: 2, unitTitle: "Unit 2 • إكمال الكلمات", type: "fill_bank",
+          prompt: "7. Fill in with the suitable words:",
+          audioGuide: "اختر الكلمة المناسبة من البنك العشوائي.",
+          bank: ["milk", "jam", "cereal", "pepper"],
+          items: [
+            { id: "u2fb2_1", stem: "1- ________ is good for our bones.", answer: "milk" },
+            { id: "u2fb2_2", stem: "2- I love strawberry ________ with my bread.", answer: "jam" },
+            { id: "u2fb2_3", stem: "3- I like to eat ________ when I wake up.", answer: "cereal" },
+            { id: "u2fb2_4", stem: "4- The pizza is not spicy enough, we need more ________.", answer: "pepper" }
+          ]
+        },
+        {
+          id: "u2_pic2", unit: 2, unitTitle: "Unit 2 • الصور والسحب والإفلات", type: "picture_dnd",
+          prompt: "8. Put each word under the suitable picture:",
+          audioGuide: "اسحب الكلمة أو اضغط عليها ثم اضغط تحت الصورة.",
+          items: [
+            { id: "u2p2_1", img: "olives.png", emoji: "🫒", answer: "olives" },
+            { id: "u2p2_2", img: "eggs.png", emoji: "🥚", answer: "eggs" },
+            { id: "u2p2_3", img: "fork.png", emoji: "🍴", answer: "fork" },
+            { id: "u2p2_4", img: "spoon.png", emoji: "🥄", answer: "spoon" },
+            { id: "u2p2_5", img: "salt.png", emoji: "🧂", answer: "salt" }
+          ]
+        },
+        {
+          id: "u2_few_little", unit: 2, unitTitle: "Unit 2 • a few / a little", type: "choice_list",
+          prompt: "9. Choose the correct word:",
+          audioGuide: "اختر a few أو a little حسب المعدود وغير المعدود.",
+          items: [
+            { id: "u2c1", stem: "1- There are ________ apples on the table.", options: ["a few", "a little"], answer: "a few" },
+            { id: "u2c2", stem: "2- I only need ________ sugar for my tea.", options: ["a few", "a little"], answer: "a little" },
+            { id: "u2c3", stem: "3- She has ________ books in her backpack.", options: ["a few", "a little"], answer: "a few" },
+            { id: "u2c4", stem: "4- We have ________ time before the bus arrives.", options: ["a few", "a little"], answer: "a little" },
+            { id: "u2c5", stem: "5- The cat drank ________ milk from the bowl.", options: ["a few", "a little"], answer: "a little" }
+          ]
+        },
+
+        // Unit 3
+        {
+          id: "u3_pic1", unit: 3, unitTitle: "Unit 3 • المفردات والصور", type: "picture_dnd",
+          prompt: "1. Write each word under the suitable picture:",
+          audioGuide: "اسحب الكلمة أو اضغط عليها ثم اضغط تحت الصورة.",
+          items: [
+            { id: "u3p1", img: "prize.png", emoji: "🏆", answer: "prize" },
+            { id: "u3p2", img: "piano.png", emoji: "🎹", answer: "piano" },
+            { id: "u3p3", img: "invitation.png", emoji: "✉️", answer: "invitation" },
+            { id: "u3p4", img: "oud.png", emoji: "🎸", answer: "oud" },
+            { id: "u3p5", img: "violin.png", emoji: "🎻", answer: "violin" },
+            { id: "u3p6", img: "drum.png", emoji: "🥁", answer: "drum" }
+          ]
+        },
+        {
+          id: "u3_ml", unit: 3, unitTitle: "Unit 3 • الحروف الناقصة", type: "missing_letters",
+          prompt: "2. Fill in the missing letters:",
+          audioGuide: "المطلوب حرف واحد فقط في كل خانة.",
+          items: [
+            { id: "u3ml1", display: "onl__ne", meaning: "عبر الإنترنت", prefix: "onl", slots: [{ answer: "i" }], suffix: "ne" },
+            { id: "u3ml2", display: "mem__er", meaning: "عضو", prefix: "mem", slots: [{ answer: "b" }], suffix: "er" },
+            { id: "u3ml3", display: "bor__d", meaning: "يشعر بالملل", prefix: "bor", slots: [{ answer: "e" }], suffix: "d" },
+            { id: "u3ml4", display: "festi__al", meaning: "مهرجان", prefix: "festi", slots: [{ answer: "v" }], suffix: "al" },
+            { id: "u3ml5", display: "instr__ment", meaning: "آلة موسيقية", prefix: "instr", slots: [{ answer: "u" }], suffix: "ment" }
+          ]
+        },
+        {
+          id: "u3_fb1", unit: 3, unitTitle: "Unit 3 • إكمال الجمل", type: "fill_bank",
+          prompt: "3. Read and complete the sentences:",
+          audioGuide: "اكتب الكلمة المناسبة في الفراغ.",
+          bank: ["member", "club", "music", "instrument", "bored"],
+          items: [
+            { id: "u3fb1", stem: "1- Don't be ________ over summer.", answer: "bored" },
+            { id: "u3fb2", stem: "2- Learn to play an ________.", answer: "instrument" },
+            { id: "u3fb3", stem: "3- Our school has ________ classes.", answer: "music" },
+            { id: "u3fb4", stem: "4- Join our music ________.", answer: "club" },
+            { id: "u3fb5", stem: "5- You can become a ________ of the band.", answer: "member" }
+          ]
+        },
+        {
+          id: "u3_for_since", unit: 3, unitTitle: "Unit 3 • have / has / for / since", type: "fill_bank",
+          prompt: "4. Fill in with ( have – has – for – since ):",
+          audioGuide: "اختر الكلمة المناسبة من البنك.",
+          bank: ["has", "since", "have", "for"],
+          items: [
+            { id: "u3fs1", stem: "1a- How long ________ she played the piano?", answer: "has" },
+            { id: "u3fs2", stem: "1b- She has played the piano ________ 2020.", answer: "since" },
+            { id: "u3fs3", stem: "2a- How long ________ you liked music?", answer: "have" },
+            { id: "u3fs4", stem: "2b- I have liked music ________ 5 years.", answer: "for" }
+          ]
+        },
+        {
+          id: "u3_ord", unit: 3, unitTitle: "Unit 3 • ترتيب الأسئلة", type: "order_auto",
+          prompt: "5. Order the words to make questions:",
+          audioGuide: "رتّب الكلمات لتكوين سؤال صحيح.",
+          items: [
+            { id: "u3o1", stem: "1- that / has / she / How / known / tune / ? / long", answers: ["How long has she known that tune?"] },
+            { id: "u3o2", stem: "2- you / How / the / have / violin / ? / long / played", answers: ["How long have you played the violin?"] },
+            { id: "u3o3", stem: "3- long / had / How / lessons / ? / have / music / they", answers: ["How long have they had music lessons?"] },
+            { id: "u3o4", stem: "4- been / long / you / at / the / have / festival / ? / How", answers: ["How long have you been at the festival?"] }
+          ]
+        },
+        {
+          id: "u3_fs2", unit: 3, unitTitle: "Unit 3 • for / since", type: "choice_list",
+          prompt: "6. Complete the sentences with ( for – since ):",
+          audioGuide: "اختر for أو since.",
+          items: [
+            { id: "u3c1", stem: "1- She has known the tune ________ last week.", options: ["for", "since"], answer: "since" },
+            { id: "u3c2", stem: "2- I have played the violin ________ I was seven.", options: ["for", "since"], answer: "since" },
+            { id: "u3c3", stem: "3- They have had music classes online ________ seven months.", options: ["for", "since"], answer: "for" },
+            { id: "u3c4", stem: "4- I have been at the festival ________ two days.", options: ["for", "since"], answer: "for" }
+          ]
+        },
+        {
+          id: "u3_comp", unit: 3, unitTitle: "Unit 3 • القراءة وأسئلة الفهم", type: "open_model",
+          prompt: "7. Read the summary then answer the questions:",
+          audioGuide: "اقرأ الملخص ثم أجب عن الأسئلة وقارن إجابتك بالنموذج.",
+          passage: "Victor is a passionate young violinist who has played since he was three years old, but he feels isolated because his classmates do not share his love for classical music. His life changes dramatically when his violin suddenly comes to life and proposes a plan to make him famous. The next day at school, the violin begins singing a unique blend of jazz and classical music. This catches everyone's attention, leading to viral videos, school popularity, and the attention of famous musicians. Although the violin's face never appears again, Victor achieves his dream of stardom.",
+          items: [
+            { id: "u3q1", stem: "1- How old was Victor when he started playing the violin?", model: "He was three years old." },
+            { id: "u3q2", stem: "2- What was Victor's main problem regarding his music?", model: "He felt isolated because his classmates did not share his love for classical music." },
+            { id: "u3q3", stem: "3- How long had Victor owned his violin when it spoke to him?", model: "Since he was three years old (for many years)." },
+            { id: "u3q4", stem: "4- What musical style did the violin mix with Victor's tune?", model: "Jazz and classical music." },
+            { id: "u3q5", stem: "5- Did the face on the violin ever appear again?", model: "No, it never appeared again." }
+          ]
+        },
+        {
+          id: "u3_fb2", unit: 3, unitTitle: "Unit 3 • إكمال الكلمات", type: "fill_bank",
+          prompt: "8. Fill in with the suitable words:",
+          audioGuide: "اختر الكلمة المناسبة من البنك العشوائي.",
+          bank: ["pyramids", "magazines", "experiments", "midnight"],
+          items: [
+            { id: "u3fb2_1", stem: "1- I love to watch the moon at ________.", answer: "midnight" },
+            { id: "u3fb2_2", stem: "2- We sometime do scientific ________ in our school.", answer: "experiments" },
+            { id: "u3fb2_3", stem: "3- We went to Egypt to see the ________.", answer: "pyramids" },
+            { id: "u3fb2_4", stem: "4- My mom loves to read ________ on her free time.", answer: "magazines" }
+          ]
+        },
+        {
+          id: "u3_pic2", unit: 3, unitTitle: "Unit 3 • الصور والسحب والإفلات", type: "picture_dnd",
+          prompt: "9. Put each word under the suitable picture:",
+          audioGuide: "اسحب الكلمة أو اضغط عليها ثم اضغط تحت الصورة.",
+          items: [
+            { id: "u3p2_1", img: "pyramids.png", emoji: "🔺", answer: "pyramids" },
+            { id: "u3p2_2", img: "stamps.png", emoji: "📮", answer: "stamps" },
+            { id: "u3p2_3", img: "coins.png", emoji: "🪙", answer: "coins" },
+            { id: "u3p2_4", img: "puzzle.png", emoji: "🧩", answer: "puzzle" },
+            { id: "u3p2_5", img: "chess.png", emoji: "♟️", answer: "chess" }
+          ]
+        },
+        {
+          id: "u3_ch", unit: 3, unitTitle: "Unit 3 • اختيار الكلمة الصحيحة", type: "choice_list",
+          prompt: "10. Choose the correct word:",
+          audioGuide: "اختر الصيغة الصحيحة.",
+          items: [
+            { id: "u3ch1", stem: "1- I ________ been to London three times this year.", options: ["have", "has"], answer: "have" },
+            { id: "u3ch2", stem: "2- She ________ her keys yesterday.", options: ["lost", "is losing"], answer: "lost" },
+            { id: "u3ch3", stem: "3- He ________ lived in that house for ten years.", options: ["have", "has"], answer: "has" },
+            { id: "u3ch4", stem: "4- She ________ many famous stories.", options: ["writes", "wrote"], answer: "wrote" },
+            { id: "u3ch5", stem: "5- Have you ever ________ sushi?", options: ["eat", "eaten"], answer: "eaten" }
+          ]
+        },
+        {
+          id: "u3_ion", unit: 3, unitTitle: "Unit 3 • تحويل الأفعال (-ion)", type: "fill_bank",
+          prompt: "11. Change the words from action words to thing words:",
+          audioGuide: "حوّل الفعل إلى اسم بإضافة اللاحقة المناسبة.",
+          bank: ["correction", "invention", "education", "reaction", "reflection"],
+          items: [
+            { id: "u3i1", stem: "1- correct → ________", answer: "correction" },
+            { id: "u3i2", stem: "2- invent → ________", answer: "invention" },
+            { id: "u3i3", stem: "3- educate → ________", answer: "education" },
+            { id: "u3i4", stem: "4- react → ________", answer: "reaction" },
+            { id: "u3i5", stem: "5- reflect → ________", answer: "reflection" }
+          ]
+        },
+
+        // Unit 4
+        {
+          id: "u4_pic1", unit: 4, unitTitle: "Unit 4 • المفردات والصور", type: "picture_dnd",
+          prompt: "1. Write each word under the suitable picture:",
+          audioGuide: "اسحب الكلمة أو اضغط عليها ثم اضغط تحت الصورة.",
+          items: [
+            { id: "u4p1", img: "Rocket.png", emoji: "🚀", answer: "Rocket" },
+            { id: "u4p2", img: "Planet.png", emoji: "🪐", answer: "Planet" },
+            { id: "u4p3", img: "Earth.png", emoji: "🌍", answer: "Earth" },
+            { id: "u4p4", img: "Space.png", emoji: "🌌", answer: "Space" },
+            { id: "u4p5", img: "AI.png", emoji: "🤖", answer: "AI" },
+            { id: "u4p6", img: "astronaut.png", emoji: "👨‍🚀", answer: "astronaut" }
+          ]
+        },
+        {
+          id: "u4_ml", unit: 4, unitTitle: "Unit 4 • الحروف الناقصة", type: "missing_letters",
+          prompt: "2. Fill in the missing letters:",
+          audioGuide: "المطلوب حرف واحد فقط في كل خانة، واضغط على زر التلميح في أقصى اليمين لمعرفة المعنى.",
+          items: [
+            { id: "u4ml1", display: "Ai spe__ialist", meaning: "أخصائي ذكاء اصطناعي", parts: ["Ai spe", "ialist"], slots: [{ answer: "c" }] },
+            { id: "u4ml2", display: "rob__tics en__ineer", meaning: "مهندس روبوتات", parts: ["rob", "tics en", "ineer"], slots: [{ answer: "o" }, { answer: "g" }] },
+            { id: "u4ml3", display: "c__bersec__rity an__lyst", meaning: "محلل أمن سيبراني", parts: ["c", "bersec", "rity an", "lyst"], slots: [{ answer: "y" }, { answer: "u" }, { answer: "a" }] },
+            { id: "u4ml4", display: "arti__icial i__tel__igence", meaning: "الذكاء الاصطناعي", parts: ["arti", "icial i", "tel", "igence"], slots: [{ answer: "f" }, { answer: "n" }, { answer: "l" }] },
+            { id: "u4ml5", display: "vide__ mes__age", meaning: "رسالة مرئية / فيديو", parts: ["vide", " mes", "age"], slots: [{ answer: "o" }, { answer: "s" }] }
+          ]
+        },
+        {
+          id: "u4_match", unit: 4, unitTitle: "Unit 4 • المطابقة بالتعريفات", type: "fill_bank",
+          prompt: "3. Match each phrase to their definitions:",
+          audioGuide: "اختر المصطلح المناسب للتعريف.",
+          bank: ["AI specialist", "robotics engineer", "cybersecurity analyst", "artificial intelligence", "video message"],
+          items: [
+            { id: "u4m1", stem: "1- An expert who designs programs, and trains smart systems.", answer: "AI specialist" },
+            { id: "u4m2", stem: "2- A technical expert who builds, tests, and maintains mechanical robots.", answer: "robotics engineer" },
+            { id: "u4m3", stem: "3- A professional who protects networks, systems, and sensitive data.", answer: "cybersecurity analyst" },
+            { id: "u4m4", stem: "4- A technology that allows computers to simulate human thinking.", answer: "artificial intelligence" },
+            { id: "u4m5", stem: "5- Visual recording sent electronically across distances.", answer: "video message" }
+          ]
+        },
+        {
+          id: "u4_mcq", unit: 4, unitTitle: "Unit 4 • Choose the Correct Option", type: "choice_list",
+          prompt: "4. Choose the Correct Option:",
+          audioGuide: "اختر الإجابة الصحيحة.",
+          items: [
+            { id: "u4c1", stem: "1- While I ________ dinner, the phone rang.", options: ["cooked", "was cooking", "cook"], answer: "was cooking" },
+            { id: "u4c2", stem: "2- She ________ a book when her friends arrived.", options: ["read", "was reading", "is reading"], answer: "was reading" },
+            { id: "u4c3", stem: "3- They played football while it ________ rain.", options: ["started", "was starting", "starts"], answer: "started" },
+            { id: "u4c4", stem: "4- What ________ you doing at 8 PM last night?", options: ["were", "did", "are"], answer: "were" },
+            { id: "u4c5", stem: "5- Tom broke his arm while he ________ skateboard.", options: ["rode", "was riding", "is riding"], answer: "was riding" }
+          ]
+        },
+        {
+          id: "u4_blanks", unit: 4, unitTitle: "Unit 4 • Fill in the Blanks", type: "fill_bank",
+          prompt: "5. Fill in the Blanks:",
+          audioGuide: "اكتب الصيغة الصحيحة للفعل.",
+          bank: ["was explaining", "was walking", "were watching", "were you doing", "dropped"],
+          items: [
+            { id: "u4b1", stem: "1- While he (explain) ________, they were taking notes.", answer: "was explaining" },
+            { id: "u4b2", stem: "2- I (walk) ________ home when I saw a stray cat on the street.", answer: "was walking" },
+            { id: "u4b3", stem: "3- They (watch) ________ TV when the lights suddenly went out.", answer: "were watching" },
+            { id: "u4b4", stem: "4- What (you / do) ________ when I called you yesterday?", answer: "were you doing" },
+            { id: "u4b5", stem: "5- He (drop) ________ his phone while he was running in the park.", answer: "dropped" }
+          ]
+        },
+        {
+          id: "u4_comp", unit: 4, unitTitle: "Unit 4 • القراءة وأسئلة الفهم", type: "open_model",
+          prompt: "6. Read the summary then answer the questions:",
+          audioGuide: "اقرأ الملخص ثم أجب عن الأسئلة.",
+          passage: "During Future Professions Day at school, parents visit to talk about their jobs and how they help the community. When Sahar's mom, a doctor, is speaking, Amal's mom makes a surprise entrance dressed as an astronaut. Sahar feels unhappy and argues that doctors are more important than astronauts because they help sick people. However, the teacher and other classmates—such as Nouf and Noura—step in to share how different jobs, from sanitation to cybersecurity, play a vital role. Ultimately, the teacher reminds the class that all professions are valuable and help the community in unique ways.",
+          items: [
+            { id: "u4q1", stem: "1- What special event was happening at school?", model: "Future Professions Day." },
+            { id: "u4q2", stem: "2- Who is Amal's mom, and how was she dressed?", model: "She was dressed as an astronaut." },
+            { id: "u4q3", stem: "3- Why did Sahar feel unhappy while Amal's mom was speaking?", model: "Because she argued that doctors are more important than astronauts." },
+            { id: "u4q4", stem: "4- How did Nouf's dad help the community?", model: "Through jobs mentioned in the discussion such as sanitation or community service." },
+            { id: "u4q5", stem: "5- What lesson did the teacher want the students to learn?", model: "All professions are valuable and help the community in unique ways." }
+          ]
+        },
+        {
+          id: "u4_fb2", unit: 4, unitTitle: "Unit 4 • إكمال الكلمات", type: "fill_bank",
+          prompt: "7. Fill in with the suitable words:",
+          audioGuide: "اختر الكلمة المناسبة من البنك العشوائي.",
+          bank: ["officer", "missing", "station", "fire"],
+          items: [
+            { id: "u4fb2_1", stem: "1- There was a ________ in a tree down the road.", answer: "fire" },
+            { id: "u4fb2_2", stem: "2- The fire ________ is close to my house.", answer: "station" },
+            { id: "u4fb2_3", stem: "3- My neighbor's rabbit is ________.", answer: "missing" },
+            { id: "u4fb2_4", stem: "4- The police ________ helps to fight crimes.", answer: "officer" }
+          ]
+        },
+        {
+          id: "u4_pic2", unit: 4, unitTitle: "Unit 4 • الصور والسحب والإفلات", type: "picture_dnd",
+          prompt: "8. Put each word under the suitable picture:",
+          audioGuide: "اسحب الكلمة أو اضغط عليها ثم اضغط تحت الصورة.",
+          items: [
+            { id: "u4p2_1", img: "fire.png", emoji: "🔥", answer: "fire" },
+            { id: "u4p2_2", img: "police_officer.png", emoji: "👮", answer: "police officer" },
+            { id: "u4p2_3", img: "firefighter.png", emoji: "🧑‍🚒", answer: "firefighter" },
+            { id: "u4p2_4", img: "fire_truck.png", emoji: "🚒", answer: "fire truck" },
+            { id: "u4p2_5", img: "ambulance.png", emoji: "🚑", answer: "ambulance" }
+          ]
+        },
+        {
+          id: "u4_who_which", unit: 4, unitTitle: "Unit 4 • who / which", type: "choice_list",
+          prompt: "9. Choose the correct word:",
+          audioGuide: "اختر who للأشخاص أو which للأشياء.",
+          items: [
+            { id: "u4ww1", stem: "1- The teacher ________ gave us the quiz is very kind.", options: ["who", "which"], answer: "who" },
+            { id: "u4ww2", stem: "2- This is the computer ________ I use every day.", options: ["who", "which"], answer: "which" },
+            { id: "u4ww3", stem: "3- I met a doctor ________ works at the local hospital.", options: ["who", "which"], answer: "who" },
+            { id: "u4ww4", stem: "4- The book ________ is on the desk belongs to Amal.", options: ["who", "which"], answer: "which" },
+            { id: "u4ww5", stem: "5- Students ________ study hard get good grades.", options: ["who", "which"], answer: "who" }
+          ]
+        },
+        {
+          id: "u4_compound", unit: 4, unitTitle: "Unit 4 • تركيب الكلمات", type: "fill_bank",
+          prompt: "10. Read, match, and make words:",
+          audioGuide: "اختر الجزء الثاني المكمل لكل كلمة مركبة.",
+          bank: ["site", "plane", "man", "officer", "fighter", "phone", "truck"],
+          items: [
+            { id: "u4cp1", stem: "1- web + ________", answer: "site" },
+            { id: "u4cp2", stem: "2- air + ________", answer: "plane" },
+            { id: "u4cp3", stem: "3- business + ________", answer: "man" },
+            { id: "u4cp4", stem: "4- police + ________", answer: "officer" },
+            { id: "u4cp5", stem: "5- fire + ________", answer: "fighter" },
+            { id: "u4cp6", stem: "6- cell + ________", answer: "phone" },
+            { id: "u4cp7", stem: "7- fire + ________", answer: "truck" }
+          ]
+        }
+      ];
+
+      function buildPages(questions) {
+        const pages = [{ kind: "home", unit: 0, title: "شاشة البداية" }];
+        const MAX_COMBINED = 6;
+        let i = 0;
+
+        while (i < questions.length) {
+          const curr = questions[i];
+          const next = questions[i + 1];
+          const canPair =
+            next &&
+            next.unit === curr.unit &&
+            curr.type !== "tf_reading" &&
+            curr.type !== "open_model" &&
+            next.type !== "tf_reading" &&
+            next.type !== "open_model" &&
+            curr.items.length + next.items.length <= MAX_COMBINED;
+
+          if (canPair) {
+            pages.push({ kind: "questions", unit: curr.unit, title: curr.unitTitle, questions: [curr, next] });
+            i += 2;
+          } else {
+            pages.push({ kind: "questions", unit: curr.unit, title: curr.unitTitle, questions: [curr] });
+            i += 1;
+          }
+        }
+        pages.push({ kind: "result", unit: 99, title: "النتيجة" });
+        return pages;
+      }
+
+      const PAGES = buildPages(RAW_QUESTIONS);
+      const BANK_ORDERS = {};
+      RAW_QUESTIONS.forEach((q) => {
+        if (q.type === "picture_dnd" || q.type === "fill_bank") {
+          const src = q.bank || q.items.map((it) => it.answer);
+          BANK_ORDERS[q.id] = shuffleNonMatching(src, src);
+        }
+      });
+
+      const state = loadState();
+      let selectedChip = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (_) {}
+        return { pageIndex: 0, answers: {}, checkedPages: {}, revealed: {}, meanings: {} };
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      }
+
+      function computeScoreReport() {
+        let total = 0, correct = 0, wrong = 0, unanswered = 0;
+        RAW_QUESTIONS.forEach((q) => {
+          if (q.type === "open_model") return;
+          q.items.forEach((item) => {
+            if (q.type === "missing_letters") {
+              item.slots.forEach((slot, idx) => {
+                total++;
+                const val = cleanSingleLetter(state.answers[`${item.id}_s${idx}`] || "");
+                if (!val) unanswered++;
+                else if (normalizeForGrading(val, { ignoreTrailingPeriod: false }) === normalizeForGrading(slot.answer, { ignoreTrailingPeriod: false })) correct++;
+                else wrong++;
+              });
+            } else if (q.type === "order_auto") {
+              total++;
+              const rawVal = cleanWordInput(state.answers[item.id] || "");
+              if (!rawVal) unanswered++;
+              else if (item.answers.some((a) => normalizeForGrading(a) === normalizeForGrading(rawVal))) correct++;
+              else wrong++;
+            } else {
+              total++;
+              const rawVal = cleanWordInput(state.answers[item.id] || "");
+              if (!rawVal) unanswered++;
+              else if (normalizeForGrading(rawVal) === normalizeForGrading(item.answer)) correct++;
+              else wrong++;
+            }
+          });
+        });
+        return { total, correct, wrong, unanswered, pct: total ? Math.round((correct / total) * 100) : 0 };
+      }
+
+      function renderTopbar() {
+        const nav = document.getElementById("unitNav");
+        const page = PAGES[state.pageIndex];
+        const tabs = [1, 2, 3, 4].map((u) => ({
+          label: `Unit ${u}`,
+          target: PAGES.findIndex((p) => p.unit === u),
+          active: page.unit === u
+        }));
+        const allTabs = [
+          { label: "الغلاف", target: 0, active: page.kind === "home" },
+          ...tabs,
+          { label: "النتيجة", target: PAGES.length - 1, active: page.kind === "result" }
+        ];
+        nav.innerHTML = allTabs.map((t) => `<button class="unit-btn ${t.active ? "active" : ""}" data-target="${t.target}">${t.label}</button>`).join("");
+        nav.querySelectorAll(".unit-btn").forEach((b) =>
+          b.addEventListener("click", () => { state.pageIndex = Number(b.dataset.target); selectedChip = null; saveState(); render(); })
+        );
+        const pct = Math.round((state.pageIndex / (PAGES.length - 1)) * 100);
+        document.getElementById("stepLabel").textContent = page.title;
+        document.getElementById("progressFill").style.width = `${pct}%`;
+        document.getElementById("pctLabel").textContent = `${pct}%`;
+      }
+
+      function renderQuestionBlock(q, isChecked) {
+        const bankWords = BANK_ORDERS[q.id] || [];
+        const usedSet = new Set(q.type === "picture_dnd" ? q.items.map((it) => cleanWordInput(state.answers[it.id] || "")).filter(Boolean) : []);
+        let html = `
+          <div class="card-header">
+            <span class="badge">${q.unitTitle}</span>
+            <button class="btn btn-soft speak-btn" data-audio="${q.audioGuide}">🔊 استمع لشرح المطلوب</button>
+          </div>
+          <div class="ltr-block">
+            <h3 class="prompt-title">${q.prompt}</h3>
+        `;
+        if (q.type === "missing_letters") {
+          html += `<div class="hint-note" style="direction:rtl;text-align:right;">المطلوب <strong>حرف واحد فقط</strong> في كل خانة. اضغط على زر <strong>💡 معنى</strong> في أقصى اليمين لعرض التلميح.</div>`;
+        }
+        if (q.type === "picture_dnd" || q.type === "fill_bank") {
+          html += `<div class="word-bank">`;
+          bankWords.forEach((word) => {
+            const isUsed = q.type === "picture_dnd" && usedSet.has(word);
+            const isSelected = selectedChip && selectedChip.qId === q.id && selectedChip.word === word;
+            html += `<span class="chip ${isUsed ? "used" : ""} ${isSelected ? "selected" : ""}" draggable="${q.type === "picture_dnd" ? "true" : "false"}" data-qid="${q.id}" data-word="${word}">${word}</span>`;
+          });
+          html += `</div>`;
+        }
+        if (q.passage) html += `<div class="passage-box">${q.passage}</div>`;
+
+        if (q.type === "picture_dnd") {
+          html += `<div class="picture-grid">`;
+          q.items.forEach((item) => {
+            const val = cleanWordInput(state.answers[item.id] || "");
+            let fb = "";
+            if (isChecked) {
+              if (!val) fb = `<div class="feedback warn">لم يتم إدخال إجابة بعد.</div>`;
+              else if (normalizeForGrading(val) === normalizeForGrading(item.answer)) fb = `<div class="feedback ok">✓ إجابة صحيحة</div>`;
+              else fb = `<div class="feedback err">✕ الصحيح: ${item.answer}</div>`;
+            }
+            html += `
+              <div class="pic-tile">
+                <div class="pic-frame">
+                  <img src="${IMG_BASE}${item.img}" alt="${item.answer}" onerror="this.style.display='none';this.nextElementSibling.style.display='inline';" />
+                  <span class="pic-emoji" style="display:none;">${item.emoji}</span>
+                </div>
+                <div class="drop-zone" data-qid="${q.id}" data-itemid="${item.id}">
+                  <span>${val || "-- اسحب أو اختر --"}</span>
+                  ${val ? `<button type="button" class="clear-chip" data-itemid="${item.id}">×</button>` : ""}
+                </div>
+                ${fb}
+              </div>
+            `;
+          });
+          html += `</div>`;
+        } else if (q.type === "missing_letters") {
+          q.items.forEach((item, iIdx) => {
+            const parts = item.parts || [item.prefix, item.suffix];
+            let slotsHtml = "";
+            item.slots.forEach((slot, sIdx) => {
+              const key = `${item.id}_s${sIdx}`;
+              const val = cleanSingleLetter(state.answers[key] || "");
+              const seg = parts[sIdx] !== undefined ? parts[sIdx] : "";
+              if (seg) slotsHtml += `<span style="font-weight:800;">${seg}</span>`;
+              slotsHtml += `<input type="text" maxlength="1" class="slot-input" data-key="${key}" value="${val}" aria-label="حرف واحد فقط (${sIdx + 1})" />`;
+            });
+            const tail = parts.slice(item.slots.length).join("");
+            if (tail) slotsHtml += `<span style="font-weight:800;">${tail}</span>`;
+            let fb = "";
+            if (isChecked) {
+              const res = item.slots.map((slot, sIdx) => {
+                const v = cleanSingleLetter(state.answers[`${item.id}_s${sIdx}`] || "");
+                if (!v) return "empty";
+                return normalizeForGrading(v, { ignoreTrailingPeriod: false }) === normalizeForGrading(slot.answer, { ignoreTrailingPeriod: false }) ? "ok" : "err";
+              });
+              if (res.every((r) => r === "ok")) fb = `<div class="feedback ok">✓ إجابة صحيحة</div>`;
+              else if (res.every((r) => r === "empty")) fb = `<div class="feedback warn">لم يتم إدخال إجابة بعد.</div>`;
+              else fb = `<div class="feedback err">✕ الحروف الصحيحة: ${item.slots.map((s) => s.answer).join(" / ")}</div>`;
+            }
+            const showMeaning = Boolean(state.meanings && state.meanings[item.id]);
+            html += `
+              <div class="item-box">
+                <div class="item-stem">${iIdx + 1}- ${item.display}</div>
+                <div class="ml-row">
+                  <div class="letter-slots">${slotsHtml}</div>
+                  <button type="button" class="hint-btn" data-itemid="${item.id}" title="إظهار معنى الكلمة">💡 معنى</button>
+                </div>
+                ${showMeaning ? `<div class="meaning-box">معنى الكلمة: <strong>${item.meaning}</strong></div>` : ""}
+                ${fb}
+              </div>
+            `;
+          });
+        } else if (q.type === "fill_bank") {
+          q.items.forEach((item) => {
+            const val = cleanWordInput(state.answers[item.id] || "");
+            let fb = "";
+            if (isChecked) {
+              if (!val) fb = `<div class="feedback warn">لم يتم إدخال إجابة بعد.</div>`;
+              else if (normalizeForGrading(val) === normalizeForGrading(item.answer)) fb = `<div class="feedback ok">✓ إجابة صحيحة</div>`;
+              else fb = `<div class="feedback err">✕ الصحيح: ${item.answer}</div>`;
+            }
+            html += `<div class="item-box"><div class="item-stem">${item.stem}</div><input type="text" class="text-input word-field" data-itemid="${item.id}" value="${val}" placeholder="Type answer" />${fb}</div>`;
+          });
+        } else if (q.type === "order_auto") {
+          q.items.forEach((item) => {
+            const val = cleanWordInput(state.answers[item.id] || "");
+            let fb = "";
+            if (isChecked) {
+              if (!val) fb = `<div class="feedback warn">لم يتم إدخال إجابة بعد.</div>`;
+              else fb = item.answers.some((a) => normalizeForGrading(a) === normalizeForGrading(val))
+                ? `<div class="feedback ok">✓ إجابة صحيحة</div>`
+                : `<div class="feedback err">✕ راجع النموذج</div>`;
+            }
+            const showModel = Boolean(state.revealed[item.id]);
+            html += `
+              <div class="item-box">
+                <div class="item-stem">${item.stem}</div>
+                <input type="text" class="text-input word-field" data-itemid="${item.id}" value="${val}" placeholder="Write sentence..." />
+                ${fb}
+                <div style="margin-top:8px;"><button type="button" class="btn reveal-btn" data-itemid="${item.id}">👁 إظهار الإجابة النموذجية</button></div>
+                ${showModel ? `<div class="model-box">Model Answer: ${item.answers[0]}</div>` : ""}
+              </div>
+            `;
+          });
+        } else if (q.type === "tf_reading") {
+          q.items.forEach((item) => {
+            const val = state.answers[item.id] || "";
+            let fb = "";
+            if (isChecked) {
+              if (!val) fb = `<div class="feedback warn">لم يتم اختيار T أو F بعد.</div>`;
+              else if (val === item.answer) fb = `<div class="feedback ok">✓ إجابة صحيحة</div>`;
+              else fb = `<div class="feedback err">✕ إجابة غير صحيحة</div>`;
+            }
+            html += `
+              <div class="item-box">
+                <div class="item-stem">${item.stem}</div>
+                <div class="tf-row">
+                  <button type="button" class="tf-btn ${val === "T" ? "active" : ""}" data-itemid="${item.id}" data-val="T">T</button>
+                  <button type="button" class="tf-btn ${val === "F" ? "active" : ""}" data-itemid="${item.id}" data-val="F">F</button>
+                </div>
+                ${fb}
+              </div>
+            `;
+          });
+        } else if (q.type === "choice_list") {
+          q.items.forEach((item) => {
+            const val = state.answers[item.id] || "";
+            let fb = "";
+            if (isChecked) {
+              if (!val) fb = `<div class="feedback warn">لم يتم اختيار إجابة بعد.</div>`;
+              else if (val === item.answer) fb = `<div class="feedback ok">✓ إجابة صحيحة</div>`;
+              else fb = `<div class="feedback err">✕ الصحيح: ${item.answer}</div>`;
+            }
+            const opts = item.options.map((o) => `<option value="${o}" ${val === o ? "selected" : ""}>${o}</option>`).join("");
+            html += `
+              <div class="item-box">
+                <div class="item-stem">${item.stem}</div>
+                <select class="select-input choice-select" data-itemid="${item.id}">
+                  <option value="">-- Choose --</option>
+                  ${opts}
+                </select>
+                ${fb}
+              </div>
+            `;
+          });
+        } else if (q.type === "open_model") {
+          q.items.forEach((item) => {
+            const val = cleanWordInput(state.answers[item.id] || "");
+            const showModel = Boolean(state.revealed[item.id]);
+            html += `
+              <div class="item-box">
+                <div class="item-stem">${item.stem}</div>
+                <input type="text" class="text-input word-field" data-itemid="${item.id}" value="${val}" placeholder="Write your answer..." />
+                <div style="margin-top:8px;"><button type="button" class="btn reveal-btn" data-itemid="${item.id}">👁 إظهار الإجابة النموذجية</button></div>
+                ${showModel ? `<div class="model-box">Model Answer: ${item.model}</div>` : ""}
+              </div>
+            `;
+          });
+        }
+        return html + `</div>`;
+      }
+
+      function renderResultPage() {
+        const r = computeScoreReport();
+        return `
+          <section class="card" style="text-align:center;">
+            <span class="badge">التقرير النهائي</span>
+            <h2 style="margin:10px 0 4px;">ملخص المراجعة</h2>
+            <div class="score-ring"><div class="score-num">${r.correct} / ${r.total}</div><div style="color:var(--muted);">${r.pct}%</div></div>
+            <div class="summary-grid">
+              <div class="stat-card"><strong>صحيحة</strong><div style="font-size:1.3rem;color:var(--ok-ink);">${r.correct}</div></div>
+              <div class="stat-card"><strong>خاطئة</strong><div style="font-size:1.3rem;color:var(--err-ink);">${r.wrong}</div></div>
+              <div class="stat-card"><strong>متروكة</strong><div style="font-size:1.3rem;color:var(--warn-ink);">${r.unanswered}</div></div>
+            </div>
+            <div class="actions-bar" style="justify-content:center;">
+              <button class="btn btn-primary" id="restartBtn">مراجعة الأسئلة من البداية</button>
+              <button class="btn" id="resetAnswersBtn">إعادة المحاولة</button>
+              <button class="btn btn-soft" id="printPdfBtn2">🖨️ طباعة النموذج (PDF)</button>
+            </div>
+          </section>
+        `;
+      }
+
+      function bindEvents() {
+        const stage = document.getElementById("stage");
+        document.getElementById("startReviewBtn").onclick = () => { state.pageIndex = 1; saveState(); render(); };
+        document.getElementById("goUnit1Btn").onclick = () => { state.pageIndex = 1; saveState(); render(); };
+        document.getElementById("printPdfBtn").onclick = () => window.print();
+
+        stage.querySelectorAll(".speak-btn").forEach((b) => (b.onclick = () => speakArabic(b.dataset.audio)));
+        const p2 = document.getElementById("printPdfBtn2");
+        if (p2) p2.onclick = () => window.print();
+
+        const prevBtn = document.getElementById("prevBtn");
+        if (prevBtn) prevBtn.onclick = () => { state.pageIndex = Math.max(0, state.pageIndex - 1); saveState(); render(); };
+        const nextBtn = document.getElementById("nextBtn");
+        if (nextBtn) nextBtn.onclick = () => { state.pageIndex = Math.min(PAGES.length - 1, state.pageIndex + 1); saveState(); render(); };
+        const checkBtn = document.getElementById("checkBtn");
+        if (checkBtn) checkBtn.onclick = () => { state.checkedPages[state.pageIndex] = true; saveState(); render(); };
+        const restartBtn = document.getElementById("restartBtn");
+        if (restartBtn) restartBtn.onclick = () => { state.pageIndex = 1; saveState(); render(); };
+        const resetBtn = document.getElementById("resetAnswersBtn");
+        if (resetBtn) resetBtn.onclick = () => { state.answers = {}; state.checkedPages = {}; state.revealed = {}; state.meanings = {}; state.pageIndex = 1; saveState(); render(); };
+
+        stage.querySelectorAll(".chip[draggable='true']").forEach((chip) => {
+          chip.ondragstart = (e) => e.dataTransfer.setData("text/plain", JSON.stringify({ qId: chip.dataset.qid, word: chip.dataset.word }));
+          chip.onclick = () => {
+            const qId = chip.dataset.qid, word = chip.dataset.word;
+            selectedChip = selectedChip && selectedChip.qId === qId && selectedChip.word === word ? null : { qId, word };
+            render();
+          };
+        });
+
+        stage.querySelectorAll(".drop-zone").forEach((zone) => {
+          zone.ondragover = (e) => { e.preventDefault(); zone.classList.add("drag-over"); };
+          zone.ondragleave = () => zone.classList.remove("drag-over");
+          zone.ondrop = (e) => {
+            e.preventDefault(); zone.classList.remove("drag-over");
+            try {
+              const p = JSON.parse(e.dataTransfer.getData("text/plain"));
+              if (p.qId === zone.dataset.qid) { state.answers[zone.dataset.itemid] = cleanWordInput(p.word); selectedChip = null; saveState(); render(); }
+            } catch (_) {}
+          };
+          zone.onclick = (e) => {
+            if (e.target.classList.contains("clear-chip")) return;
+            if (selectedChip && selectedChip.qId === zone.dataset.qid) {
+              state.answers[zone.dataset.itemid] = cleanWordInput(selectedChip.word);
+              selectedChip = null; saveState(); render();
+            }
+          };
+        });
+
+        stage.querySelectorAll(".clear-chip").forEach((btn) => {
+          btn.onclick = (e) => { e.stopPropagation(); delete state.answers[btn.dataset.itemid]; saveState(); render(); };
+        });
+
+        stage.querySelectorAll(".hint-btn").forEach((btn) => {
+          btn.onclick = () => {
+            const id = btn.dataset.itemid;
+            state.meanings = state.meanings || {};
+            state.meanings[id] = !state.meanings[id];
+            saveState();
+            render();
+          };
+        });
+
+        stage.querySelectorAll(".slot-input").forEach((inp) => {
+          inp.onkeydown = (e) => { if (e.key === " ") e.preventDefault(); };
+          inp.oninput = () => { const c = cleanSingleLetter(inp.value); inp.value = c; state.answers[inp.dataset.key] = c; saveState(); };
+        });
+
+        stage.querySelectorAll(".word-field").forEach((inp) => {
+          inp.oninput = () => { state.answers[inp.dataset.itemid] = inp.value; saveState(); };
+          inp.onblur = () => { const c = cleanWordInput(inp.value); inp.value = c; state.answers[inp.dataset.itemid] = c; saveState(); };
+        });
+
+        stage.querySelectorAll(".choice-select").forEach((sel) => {
+          sel.onchange = () => { state.answers[sel.dataset.itemid] = sel.value; saveState(); };
+        });
+
+        stage.querySelectorAll(".tf-btn").forEach((btn) => {
+          btn.onclick = () => { state.answers[btn.dataset.itemid] = btn.dataset.val; saveState(); render(); };
+        });
+
+        stage.querySelectorAll(".reveal-btn").forEach((btn) => {
+          btn.onclick = () => { const id = btn.dataset.itemid; state.revealed[id] = !state.revealed[id]; saveState(); render(); };
+        });
+      }
+
+      function render() {
+        renderTopbar();
+        const page = PAGES[state.pageIndex];
+        const welcomeCard = document.getElementById("welcomeCard");
+        const stage = document.getElementById("stage");
+        welcomeCard.style.display = page.kind === "home" ? "block" : "none";
+
+        if (page.kind === "home") {
+          stage.innerHTML = "";
+        } else if (page.kind === "result") {
+          stage.innerHTML = renderResultPage();
+        } else {
+          const isChecked = Boolean(state.checkedPages[state.pageIndex]);
+          const blocks = page.questions
+            .map((q, idx) => `${idx > 0 ? `<hr style="margin:20px 0;border:none;border-top:1px solid #cbd5e1;" />` : ""}${renderQuestionBlock(q, isChecked)}`)
+            .join("");
+          stage.innerHTML = `
+            <section class="card">
+              ${blocks}
+              <div class="actions-bar">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="btn" id="prevBtn">← السابق</button>
+                  <button class="btn btn-primary" id="nextBtn">التالي →</button>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="btn btn-soft" id="checkBtn">✓ تحقق من الإجابات</button>
+                </div>
+              </div>
+            </section>
+          `;
+        }
+        bindEvents();
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>
