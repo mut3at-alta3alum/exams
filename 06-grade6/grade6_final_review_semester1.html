@@ -136,6 +136,7 @@
 
     .btn-primary { background: var(--primary-dark); color: #fff; border-color: var(--primary-dark); }
     .btn-soft { background: var(--primary-soft); color: var(--primary); border-color: #93c5fd; }
+    .btn-resume { background: #0f766e; color: #fff; border-color: #0f766e; }
 
     .card-header {
       display: flex;
@@ -360,8 +361,8 @@
     }
 
     .score-ring {
-      width: 150px;
-      height: 150px;
+      width: 156px;
+      height: 156px;
       border-radius: 50%;
       border: 9px solid var(--primary);
       display: flex;
@@ -370,8 +371,55 @@
       justify-content: center;
       margin: 14px auto;
       font-weight: 900;
+      background: #fff;
     }
-    .score-num { font-size: 1.8rem; color: var(--primary); }
+    .score-num { font-size: 1.75rem; color: var(--primary); direction: ltr; }
+
+    .unit-rings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .unit-ring-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 10px;
+      background: #f8fafc;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .unit-ring-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .unit-ring {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      border: 7px solid #2563eb;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 8px;
+      background: #fff;
+      font-weight: 900;
+    }
+
+    .unit-ring.u1 { border-color: #2563eb; }
+    .unit-ring.u2 { border-color: #0f766e; }
+    .unit-ring.u3 { border-color: #7c3aed; }
+    .unit-ring.u4 { border-color: #d97706; }
+
+    .unit-ring-num { font-size: 1.2rem; color: var(--ink); direction: ltr; }
+    .unit-ring-pct { font-size: 0.9rem; color: var(--muted); }
+    .unit-ring-label { font-weight: 800; color: var(--ink); font-size: 0.95rem; }
+    .unit-ring-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
 
     .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 16px 0; }
     .stat-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; background: #f8fafc; }
@@ -394,6 +442,7 @@
         مقسمة إلى بطاقات متدرجة لتسهيل المذاكرة على الجوال. اضغط على «استمع لشرح المطلوب» عند الحاجة، أو اطبع النموذج كاملاً كملف PDF.
       </p>
       <div class="cover-actions">
+        <button class="btn btn-resume" id="resumeCoverBtn" style="display:none;">⏯ متابعة من حيث توقفت</button>
         <button class="btn btn-primary" id="startReviewBtn">ابدأ المراجعة ▶</button>
         <button class="btn btn-soft" id="printPdfBtn">🖨️ طباعة النموذج (PDF)</button>
       </div>
@@ -417,7 +466,8 @@
         الانتفاع بهذا الملف مقتصر حصراً على الطالب المسجل لديّ ولا أجيز نشره أو مشاركته مع الغير<br />
         مركز متعة التعلم - 0504946563
       </div>
-      <div style="text-align:center;">
+      <div style="text-align:center;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-resume" id="resumeWelcomeBtn" style="display:none;">⏯ متابعة من حيث توقفت</button>
         <button class="btn btn-primary" id="goUnit1Btn">الانتقال إلى الوحدة الأولى (Unit 1) ←</button>
       </div>
     </section>
@@ -1027,44 +1077,105 @@
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) return JSON.parse(raw);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (typeof parsed.lastPageIndex !== "number") {
+              parsed.lastPageIndex = (parsed.pageIndex > 0 && parsed.pageIndex < PAGES.length - 1) ? parsed.pageIndex : 1;
+            }
+            return parsed;
+          }
         } catch (_) {}
-        return { pageIndex: 0, answers: {}, checkedPages: {}, revealed: {}, meanings: {} };
+        return { pageIndex: 0, lastPageIndex: 1, answers: {}, checkedPages: {}, revealed: {}, meanings: {} };
       }
 
       function saveState() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+        try {
+          if (state.pageIndex > 0 && state.pageIndex < PAGES.length - 1) {
+            state.lastPageIndex = state.pageIndex;
+          }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {}
+      }
+
+      function hasSavedProgress() {
+        const hasAnswers = Object.keys(state.answers || {}).some((k) => String(state.answers[k] || "").trim().length > 0);
+        const hasPage = typeof state.lastPageIndex === "number" && state.lastPageIndex > 1 && state.lastPageIndex < PAGES.length - 1;
+        return hasAnswers || hasPage;
+      }
+
+      function getResumeTarget() {
+        if (typeof state.lastPageIndex === "number" && state.lastPageIndex > 0 && state.lastPageIndex < PAGES.length - 1) {
+          return state.lastPageIndex;
+        }
+        return 1;
       }
 
       function computeScoreReport() {
         let total = 0, correct = 0, wrong = 0, unanswered = 0;
+        const units = {
+          1: { total: 0, correct: 0, wrong: 0, unanswered: 0, pct: 0 },
+          2: { total: 0, correct: 0, wrong: 0, unanswered: 0, pct: 0 },
+          3: { total: 0, correct: 0, wrong: 0, unanswered: 0, pct: 0 },
+          4: { total: 0, correct: 0, wrong: 0, unanswered: 0, pct: 0 }
+        };
+
         RAW_QUESTIONS.forEach((q) => {
           if (q.type === "open_model") return;
+          const u = units[q.unit];
           q.items.forEach((item) => {
             if (q.type === "missing_letters") {
               item.slots.forEach((slot, idx) => {
                 total++;
+                if (u) u.total++;
                 const val = cleanSingleLetter(state.answers[`${item.id}_s${idx}`] || "");
-                if (!val) unanswered++;
-                else if (normalizeForGrading(val, { ignoreTrailingPeriod: false }) === normalizeForGrading(slot.answer, { ignoreTrailingPeriod: false })) correct++;
-                else wrong++;
+                if (!val) {
+                  unanswered++;
+                  if (u) u.unanswered++;
+                } else if (normalizeForGrading(val, { ignoreTrailingPeriod: false }) === normalizeForGrading(slot.answer, { ignoreTrailingPeriod: false })) {
+                  correct++;
+                  if (u) u.correct++;
+                } else {
+                  wrong++;
+                  if (u) u.wrong++;
+                }
               });
             } else if (q.type === "order_auto") {
               total++;
+              if (u) u.total++;
               const rawVal = cleanWordInput(state.answers[item.id] || "");
-              if (!rawVal) unanswered++;
-              else if (item.answers.some((a) => normalizeForGrading(a) === normalizeForGrading(rawVal))) correct++;
-              else wrong++;
+              if (!rawVal) {
+                unanswered++;
+                if (u) u.unanswered++;
+              } else if (item.answers.some((a) => normalizeForGrading(a) === normalizeForGrading(rawVal))) {
+                correct++;
+                if (u) u.correct++;
+              } else {
+                wrong++;
+                if (u) u.wrong++;
+              }
             } else {
               total++;
+              if (u) u.total++;
               const rawVal = cleanWordInput(state.answers[item.id] || "");
-              if (!rawVal) unanswered++;
-              else if (normalizeForGrading(rawVal) === normalizeForGrading(item.answer)) correct++;
-              else wrong++;
+              if (!rawVal) {
+                unanswered++;
+                if (u) u.unanswered++;
+              } else if (normalizeForGrading(rawVal) === normalizeForGrading(item.answer)) {
+                correct++;
+                if (u) u.correct++;
+              } else {
+                wrong++;
+                if (u) u.wrong++;
+              }
             }
           });
         });
-        return { total, correct, wrong, unanswered, pct: total ? Math.round((correct / total) * 100) : 0 };
+
+        [1, 2, 3, 4].forEach((k) => {
+          units[k].pct = units[k].total ? Math.round((units[k].correct / units[k].total) * 100) : 0;
+        });
+
+        return { total, correct, wrong, unanswered, pct: total ? Math.round((correct / total) * 100) : 0, units };
       }
 
       function renderTopbar() {
@@ -1088,6 +1199,19 @@
         document.getElementById("stepLabel").textContent = page.title;
         document.getElementById("progressFill").style.width = `${pct}%`;
         document.getElementById("pctLabel").textContent = `${pct}%`;
+      }
+
+      function renderResumeButtons() {
+        const show = hasSavedProgress();
+        const target = getResumeTarget();
+        const label = show ? `⏯ متابعة من حيث توقفت (${PAGES[target].title})` : "⏯ متابعة من حيث توقفت";
+        const b1 = document.getElementById("resumeCoverBtn");
+        const b2 = document.getElementById("resumeWelcomeBtn");
+        [b1, b2].forEach((btn) => {
+          if (!btn) return;
+          btn.style.display = show ? "inline-block" : "none";
+          btn.textContent = label;
+        });
       }
 
       function renderQuestionBlock(q, isChecked) {
@@ -1269,11 +1393,31 @@
 
       function renderResultPage() {
         const r = computeScoreReport();
+        const unitCards = [1, 2, 3, 4].map((u) => {
+          const ur = r.units[u];
+          const targetIdx = PAGES.findIndex((p) => p.unit === u);
+          return `
+            <div class="unit-ring-card" data-unit-target="${targetIdx}" role="button" tabindex="0" title="الانتقال إلى Unit ${u}">
+              <div class="unit-ring u${u}">
+                <div class="unit-ring-num">${ur.correct} / ${ur.total}</div>
+                <div class="unit-ring-pct">${ur.pct}%</div>
+              </div>
+              <div class="unit-ring-label">Unit ${u}</div>
+              <div class="unit-ring-sub">متروك: ${ur.unanswered} | خطأ: ${ur.wrong}</div>
+            </div>
+          `;
+        }).join("");
+
         return `
           <section class="card" style="text-align:center;">
             <span class="badge">التقرير النهائي</span>
             <h2 style="margin:10px 0 4px;">ملخص المراجعة</h2>
-            <div class="score-ring"><div class="score-num">${r.correct} / ${r.total}</div><div style="color:var(--muted);">${r.pct}%</div></div>
+            <p style="margin:0 0 8px;color:var(--muted);font-size:0.9rem;">النتيجة الإجمالية للأسئلة المصححة تلقائياً (اضغط على أي وحدة بالأسفل للانتقال إليها)</p>
+            <div class="score-ring">
+              <div class="score-num">${r.correct} / ${r.total}</div>
+              <div style="color:var(--muted);">${r.pct}%</div>
+            </div>
+            <div class="unit-rings-grid">${unitCards}</div>
             <div class="summary-grid">
               <div class="stat-card"><strong>صحيحة</strong><div style="font-size:1.3rem;color:var(--ok-ink);">${r.correct}</div></div>
               <div class="stat-card"><strong>خاطئة</strong><div style="font-size:1.3rem;color:var(--err-ink);">${r.wrong}</div></div>
@@ -1294,7 +1438,21 @@
         document.getElementById("goUnit1Btn").onclick = () => { stopAllAudio(); state.pageIndex = 1; saveState(); render(); };
         document.getElementById("printPdfBtn").onclick = () => { stopAllAudio(); window.print(); };
 
+        const resumeCoverBtn = document.getElementById("resumeCoverBtn");
+        if (resumeCoverBtn) resumeCoverBtn.onclick = () => { stopAllAudio(); state.pageIndex = getResumeTarget(); saveState(); render(); };
+        const resumeWelcomeBtn = document.getElementById("resumeWelcomeBtn");
+        if (resumeWelcomeBtn) resumeWelcomeBtn.onclick = () => { stopAllAudio(); state.pageIndex = getResumeTarget(); saveState(); render(); };
+
         stage.querySelectorAll(".speak-btn").forEach((b) => (b.onclick = () => playQuestionAudio(b.dataset.qid, b.dataset.audio)));
+        stage.querySelectorAll(".unit-ring-card").forEach((card) => {
+          card.onclick = () => {
+            stopAllAudio();
+            state.pageIndex = Number(card.dataset.unitTarget);
+            saveState();
+            render();
+          };
+        });
+
         const p2 = document.getElementById("printPdfBtn2");
         if (p2) p2.onclick = () => { stopAllAudio(); window.print(); };
 
@@ -1307,7 +1465,7 @@
         const restartBtn = document.getElementById("restartBtn");
         if (restartBtn) restartBtn.onclick = () => { stopAllAudio(); state.pageIndex = 1; saveState(); render(); };
         const resetBtn = document.getElementById("resetAnswersBtn");
-        if (resetBtn) resetBtn.onclick = () => { stopAllAudio(); state.answers = {}; state.checkedPages = {}; state.revealed = {}; state.meanings = {}; state.pageIndex = 1; saveState(); render(); };
+        if (resetBtn) resetBtn.onclick = () => { stopAllAudio(); state.answers = {}; state.checkedPages = {}; state.revealed = {}; state.meanings = {}; state.lastPageIndex = 1; state.pageIndex = 1; saveState(); render(); };
 
         stage.querySelectorAll(".chip[draggable='true']").forEach((chip) => {
           chip.ondragstart = (e) => e.dataTransfer.setData("text/plain", JSON.stringify({ qId: chip.dataset.qid, word: chip.dataset.word }));
@@ -1376,6 +1534,7 @@
 
       function render() {
         renderTopbar();
+        renderResumeButtons();
         const page = PAGES[state.pageIndex];
         const welcomeCard = document.getElementById("welcomeCard");
         const stage = document.getElementById("stage");
